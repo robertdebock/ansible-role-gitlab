@@ -41,6 +41,16 @@
       ansible.builtin.rpm_key:
         key: "https://packages.gitlab.com/gitlab/gitlab-{{ gitlab_distribution_abbreviation }}/gpgkey/gitlab-gitlab-{{ gitlab_distribution_abbreviation }}-3D645A26AB9FBD22.pub.gpg"
         validate_certs: "{{ gitlab_validate_certs }}"
+      when:
+        - ansible_facts['distribution_major_version'] | int < 10
+
+    # EL 10 uses an OpenPGP v6 key, which the gpg based rpm_key module cannot import.
+    - name: Install rpm repository key (EL 10)  # noqa command-instead-of-module
+      ansible.builtin.command:
+        cmd: "rpm --import https://packages.gitlab.com/gitlab/gitlab-{{ gitlab_distribution_abbreviation }}/gpgkey/gitlab-gitlab-{{ gitlab_distribution_abbreviation }}-3D645A26AB9FBD22.pub.gpg"
+      changed_when: false
+      when:
+        - ansible_facts['distribution_major_version'] | int >= 10
 
     - name: Install yum/dnf repository
       ansible.builtin.yum_repository:
