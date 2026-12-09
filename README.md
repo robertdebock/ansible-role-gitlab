@@ -52,7 +52,7 @@ The default values for the variables are set in [`defaults/main.yml`](https://gi
 # Please have a look at this repository for available package version:
 # community: "https://packages.gitlab.com/gitlab/gitlab-ce"
 # enterprise: "https://packages.gitlab.com/gitlab/gitlab-ee"
-gitlab_version: "16.0.3"
+gitlab_version: "19.6.3"
 
 # A part of the version is the "release", mostly "0". See repositories above.
 gitlab_release: 0
@@ -424,7 +424,7 @@ This role has been tested on these [container images](https://hub.docker.com/u/r
 
 |container|tags|
 |---------|----|
-|[EL](https://hub.docker.com/r/robertdebock/enterpriselinux)|9|
+|[EL](https://hub.docker.com/r/robertdebock/enterpriselinux)|all|
 
 The minimum version of Ansible (ansible-core) required is 2.20, tests are done with the latest release of ansible-core.
 
