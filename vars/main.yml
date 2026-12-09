@@ -61,6 +61,9 @@ _gitlab_repository_url:
   RedHat: "https://packages.gitlab.com/gitlab/gitlab-{{ gitlab_distribution_abbreviation }}/el/{{ ansible_facts['distribution_major_version'] }}/$basearch"
 gitlab_repository_url: "{{ _gitlab_repository_url[ansible_facts['os_family']] }}"
 
+# The package signing key. The previous key (3D645A26AB9FBD22) expired in 2025.
+gitlab_rpm_key: https://packages.gitlab.com/gpgkey/gitlab/CB947AD886C8E8FD.pub.gpg
+
 gitlab_repository_name: gitlab_gitlab-{{ gitlab_distribution_abbreviation }}
 
 _gitlab_package_version_connector:
